@@ -1,9 +1,6 @@
-<!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Steuerrecht Lernwerkstatt</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Steuerrecht Lernwerkstatt</title>
+
+
 <style>
 /* Layout: schmale Lese-/Übungsspalte, oben Kursauswahl und Reiter, Inhalte als ruhige Blöcke. Paragrafen-Kürzel als Mono-Marken. */
 :root{
@@ -104,10 +101,7 @@ details.sec .in{padding:0 18px 14px}
 .vw .small{color:var(--muted);font-size:.82rem}
 .don{display:inline-block;margin-top:2px;padding:9px 16px;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:600;font-size:.9rem}
 footer.ft{padding:18px 0 40px;color:var(--muted);font-size:.8rem;line-height:1.5}
-</style>
-</head>
-<body>
-
+</style></head><body>
 
 <header><div class="wrap">
   <div class="brand">
@@ -198,6 +192,8 @@ function vLernen(){
    `<div class="row" style="margin-top:14px"><button class="btn" data-t="quiz">Quiz starten</button><button class="btn ghost" data-t="karten">Karteikarten</button></div>`;
 }
 
+function ctlBar(kind){return `<div class="row ctlbar" style="margin:0 0 12px;justify-content:space-between"><button class="btn ghost" id="x-back" style="padding:8px 14px;min-height:0">← Zurück</button><button class="btn ghost" id="x-restart" style="padding:8px 14px;min-height:0">↻ Neu starten</button></div>`}
+function ctlBind(restart,back){const b=$('#x-back'),r=$('#x-restart');if(b)b.onclick=back;if(r)r.onclick=restart}
 /* ============ QUIZ ============ */
 function startQuiz(filter){
   const d=cur();let qs=d.quiz.map((q,i)=>({...q,i}));
@@ -212,11 +208,12 @@ function vQuiz(){
   const Q=S.quiz;
   if(Q.done){const p=Math.round(Q.score/Q.qs.length*100);
     try{const k=key();if(!Q.filter&&(prog.best[k]||0)<p){prog.best[k]=p;save()}}catch(e){}
-    $('#view').innerHTML=`<div class="card"><h2>Ergebnis</h2><p class="big">${Q.score} / ${Q.qs.length}</p><p class="muted">${p} % richtig. ${p>=80?'Sehr gut, das sitzt.':p>=50?'Solide Basis. Die Karteikarten helfen bei den Lücken.':'Lesen Sie den Stoff noch einmal und versuchen Sie es erneut.'}</p><div class="row"><button class="btn" id="again">Nochmal</button><button class="btn ghost" data-t="lernen">Stoff wiederholen</button></div></div>`;
-    $('#again').onclick=()=>startQuiz(Q.filter);return}
+    $('#view').innerHTML=`<div class="card"><h2>Ergebnis</h2><p class="big">${Q.score} / ${Q.qs.length}</p><p class="muted">${p} % richtig. ${p>=80?'Sehr gut, das sitzt.':p>=50?'Solide Basis. Die Karteikarten helfen bei den Lücken.':'Lesen Sie den Stoff noch einmal und versuchen Sie es erneut.'}</p><div class="row"><button class="btn" id="again">Nochmal</button><button class="btn ghost" id="q-back">Zur Übersicht</button><button class="btn ghost" data-t="lernen">Stoff wiederholen</button></div></div>`;
+    $('#again').onclick=()=>startQuiz(Q.filter);$('#q-back').onclick=()=>{S.quiz=null;vQuiz()};return}
   const q=Q.qs[Q.n];
-  $('#view').innerHTML=`<div class="card"><div class="qhead"><span>Frage ${Q.n+1} von ${Q.qs.length}</span><span class="par">${esc(q.t)}</span></div><div class="progress"><i style="width:${Q.n/Q.qs.length*100}%"></i></div><p class="q">${q.q}</p>
+  $('#view').innerHTML=ctlBar()+`<div class="card"><div class="qhead"><span>Frage ${Q.n+1} von ${Q.qs.length}</span><span class="par">${esc(q.t)}</span></div><div class="progress"><i style="width:${Q.n/Q.qs.length*100}%"></i></div><p class="q">${q.q}</p>
    ${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}<div id="fb"></div></div>`;
+  ctlBind(()=>startQuiz(Q.filter),()=>{S.quiz=null;vQuiz()});
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     if(Q.ans!==null)return;Q.ans=+b.dataset.i;const ok=Q.ans===q.ans;if(ok)Q.score++;
     document.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i===q.ans)x.classList.add('ok');else if(i===Q.ans)x.classList.add('bad')});
@@ -241,9 +238,10 @@ function vKarten(){
   if(C.n>=C.list.length){$('#view').innerHTML=`<div class="card"><h2>Durchgang beendet</h2><p>Gewusst insgesamt: <b>${nk}</b> von ${total}.</p><div class="row"><button class="btn" id="c-open2" ${nk===total?'disabled':''}>Offene Karten wiederholen</button><button class="btn ghost" id="c-back">Zur Übersicht</button></div></div>`;
     $('#c-open2').onclick=()=>startCards('open');$('#c-back').onclick=()=>{S.card=null;vKarten()};return}
   const it=C.list[C.n];
-  $('#view').innerHTML=`<div class="qhead"><span>Karte ${C.n+1} von ${C.list.length}</span><span>${nk} von ${total} gewusst</span></div><div class="progress" style="margin-bottom:12px"><i style="width:${C.n/C.list.length*100}%"></i></div>
+  $('#view').innerHTML=ctlBar()+`<div class="qhead"><span>Karte ${C.n+1} von ${C.list.length}</span><span>${nk} von ${total} gewusst</span></div><div class="progress" style="margin-bottom:12px"><i style="width:${C.n/C.list.length*100}%"></i></div>
    <button class="flash ${C.back?'back':''}" id="fl" aria-live="polite">${C.back?it.c[1]:'<span><span class="muted small">Frage</span><br><b>'+it.c[0]+'</b></span>'}</button>
    <div class="row" style="margin-top:14px;justify-content:center">${C.back?`<button class="btn ghost" id="k-no">Noch nicht</button><button class="btn" id="k-yes">Gewusst</button>`:`<button class="btn" id="k-show">Antwort zeigen</button>`}</div>`;
+  ctlBind(()=>startCards(C.mode),()=>{S.card=null;vKarten()});
   const flip=()=>{C.back=true;vKarten()};
   $('#fl').onclick=()=>{if(!C.back)flip()};
   if(!C.back)$('#k-show').onclick=flip;
@@ -295,5 +293,4 @@ function vFort(){
 go();
 
 </script>
-
 </body></html>
