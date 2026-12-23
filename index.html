@@ -169,7 +169,7 @@ function vVorwort(){
   <p>Es gibt keine Anmeldung und keine Auswertung. Ihr Lernfortschritt bleibt nur in Ihrem Browser gespeichert und wird an niemanden übermittelt.</p>
   <p><b>Hinweis zum Fortschritt:</b> Der Fortschritt wird nur im Browser des Geräts gespeichert, auf dem Sie lernen. Wenn Sie die App mit einem anderen Browser oder auf einem anderen Gerät öffnen oder den Browserverlauf bzw. die Websitedaten löschen, beginnen Sie wieder bei null. Das Lernen selbst funktioniert immer.</p>
   <p>Die App ist <b>kostenlos</b>. Sie ist ein privates Angebot und steht in keinem Zusammenhang mit der IHK. Verantwortlich für Inhalt und Angebot ist <b>Christian Strobel, München</b>.</p>
-  <p>Die Inhalte dienen der Prüfungsvorbereitung (Rechtsstand Dezember 2026) und ersetzen keine Steuerberatung. Trotz sorgfältiger Erstellung sind Fehler nicht ausgeschlossen. Verbindlich sind das Gesetz und die Unterrichtsunterlagen. Die Quizfragen und Karteikarten ergänzen die Arbeitsblätter aus dem Unterricht und sind nicht mit ihnen identisch.</p>
+  <p>Die Inhalte dienen der Prüfungsvorbereitung (Rechtsstand Dezember 2026). Trotz sorgfältiger Erstellung sind Fehler nicht ausgeschlossen. Verbindlich sind das Gesetz und die Unterrichtsunterlagen. Die Quizfragen und Karteikarten ergänzen die Arbeitsblätter aus dem Unterricht und sind nicht mit ihnen identisch.</p>
   ${PAYPAL_URL?`<p>Wenn Ihnen die App beim Lernen hilft, freue ich mich über eine freiwillige Spende. Sie ist keine Voraussetzung für die Nutzung.</p><p><a class="don" href="${PAYPAL_URL}" target="_blank" rel="noopener">Freiwillig per PayPal unterstützen</a></p>`:''}
   <div class="row" style="margin-top:14px"><button class="btn" data-t="lernen">Los geht's mit dem Lernen</button></div></div>`;
 }
@@ -356,7 +356,7 @@ function vFort(){
    <div class="stat"><b>${be!=null?be+' %':'–'}</b><span>Beste Prüfung</span></div></div>
    <p class="small muted">Der Fortschritt wird nur in diesem Browser auf Ihrem Gerät gespeichert. Es gibt keine Anmeldung und keine Auswertung durch Dritte. Wenn Sie die Browserdaten löschen, beginnt der Stand von vorn.</p>
    <button class="btn ghost" id="rs">Alles zurücksetzen</button></div>
-   <div class="card"><h2>Hinweis</h2><p class="small muted">Die Inhalte folgen dem Unterrichtsskript (Rechtsstand Dezember 2026) und ersetzen keine Rechtsberatung. Maßgeblich sind der Gesetzestext und die Hinweise Ihres Dozenten.</p></div>`;
+   <div class="card"><h2>Hinweis</h2><p class="small muted">Die Inhalte folgen dem Unterrichtsskript (Rechtsstand Dezember 2026). Maßgeblich sind der Gesetzestext und die Hinweise Ihres Dozenten.</p></div>`;
   $('#rs').onclick=()=>{prog={known:{},best:{},seen:{}};save();vFort()};
 }
 go();
