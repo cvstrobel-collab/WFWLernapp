@@ -1,0 +1,31 @@
+{
+ "name": "Steuerrecht Lernwerkstatt – Wirtschaftsfachwirt",
+ "short_name": "Steuerrecht WFW",
+ "description": "Kostenlose Lern-App zum Steuerrecht für den Geprüften Wirtschaftsfachwirt – offline nutzbar.",
+ "lang": "de",
+ "start_url": "./index.html",
+ "scope": "./",
+ "id": "./index.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f2f4f7",
+ "theme_color": "#1c5d99",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
