@@ -185,13 +185,12 @@ function vImpressum(){
   <p><b>Datenschutz</b><br>Die App benötigt keine Anmeldung und erhebt keine personenbezogenen Daten. Der Lernfortschritt wird ausschließlich lokal im Browser Ihres Geräts gespeichert (Local Storage); für die Offline-Nutzung legt die App ihre Dateien zusätzlich im Zwischenspeicher Ihres Geräts ab und nicht an den Anbieter übertragen. Es werden keine externen Schriftarten, Tracker, Cookies oder Analysedienste eingebunden.</p>
   <p><b>Hosting</b><br>Die App wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf verarbeitet der Hoster technisch bedingt Zugriffsdaten wie die IP-Adresse, um die Seite auszuliefern und die Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Dabei kann eine Übermittlung in die USA stattfinden. Näheres siehe die Datenschutzhinweise von GitHub. Der Anbieter dieser App hat auf diese Verarbeitung keinen Einfluss und erhält keine Auswertung.</p>
   <p><b>Externe Links</b><br>Der freiwillige Spendenlink führt zu PayPal. Erst mit dem Klick verlassen Sie die App; für die Verarbeitung dort gilt die Datenschutzerklärung von PayPal.</p>
-  <p><b>Ihre Rechte</b><br>Soweit personenbezogene Daten verarbeitet werden, haben Sie die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde (in Bayern: Bayerisches Landesamt für Datenschutzaufsicht, Ansbach). Verantwortlich ist Christian Strobel, Anschrift wie oben, E-Mail wie oben.</p>  <p class="small muted">App-Version 2026.12.24-540f07 · Stand der Inhalte: Dezember 2026</p></div>`;
+  <p><b>Ihre Rechte</b><br>Soweit personenbezogene Daten verarbeitet werden, haben Sie die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit sowie das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde (in Bayern: Bayerisches Landesamt für Datenschutzaufsicht, Ansbach). Verantwortlich ist Christian Strobel, Anschrift wie oben, E-Mail wie oben.</p>  <p class="small muted">App-Version 2026.12.24-dba57f · Stand der Inhalte: Dezember 2026</p></div>`;
 }
 
 /* ============ KOPF ============ */
 function renderHead(){
   const co=COURSES.find(c=>c.id===S.course);
-  $('#chapters').style.display=(S.tab==='vorwort'||S.tab==='impressum')?'none':'';
   $('#chapters').innerHTML=co.chapters.map(h=>`<button class="chap" aria-pressed="${h.n===S.chap}" ${h.ready?'':'disabled'} data-n="${h.n}"><b>Kap. ${h.n}${h.ready?'':' · folgt'}</b>${h.name}</button>`).join('');
   const tabs=[['vorwort','Vorwort'],['lernen','Lernen'],['gesetze','Gesetze'],['quiz','Quiz'],['karten','Karteikarten'],['pruefung','Prüfung'],['fortschritt','Fortschritt'],['impressum','Impressum']];
   $('#tabs').innerHTML=tabs.map(([id,l])=>`<button class="tab" role="tab" aria-selected="${S.tab===id}" data-t="${id}">${l}</button>`).join('');
@@ -200,7 +199,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-c]'),n=e.target.closest('[data-n]'),t=e.target.closest('[data-t]'),lw=e.target.closest('[data-law]');
   if(lw){const [code,nr]=lw.dataset.law.split(':');S.law.code=code;S.law.nr=nr||null;S.law.q='';S.tab='gesetze';go();return}
   if(c&&!c.disabled){S.course=c.dataset.c;S.quiz=S.card=S.exam=null;go()}
-  if(n&&!n.disabled){S.chap=+n.dataset.n;S.quiz=S.card=S.exam=null;go()}
+  if(n&&!n.disabled){S.chap=+n.dataset.n;S.quiz=S.card=S.exam=null;if(S.tab==='vorwort'||S.tab==='impressum')S.tab='lernen';go()}
   if(t){S.tab=t.dataset.t;go()}
 });
 $('#theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'};
