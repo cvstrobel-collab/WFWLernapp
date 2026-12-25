@@ -140,6 +140,7 @@ footer.ft{padding:18px 0 40px;color:var(--muted);font-size:.8rem;line-height:1.5
 .par .ref,.ref{white-space:nowrap}
 div.fl,.lawbox{overflow-x:auto}.fl,.lawbox p{overflow-wrap:anywhere}.gtab{border-collapse:collapse;width:100%;min-width:0;font-size:.84rem;margin:4px 0 8px}.gtab th:first-child{white-space:normal}.gtab caption{font-size:.78rem;color:var(--muted);text-align:right;padding-bottom:3px}.gtab th,.gtab td{border:1px solid var(--line);padding:3px 7px!important;text-align:right;white-space:nowrap}.gtab th:first-child,.gtab td:first-child{text-align:left}
 #fbody mark.r,#tip mark.r{background:#f5a3a3;color:#000}#fbody mark.g,#tip mark.g{background:#9be39b;color:#000}
+.chnavbar{display:flex;gap:10px;margin:18px 0 8px;flex-wrap:wrap}.chnavbar>*{flex:1 1 200px;min-width:0}.chnav{display:flex;flex-direction:column;gap:2px;text-align:left;padding:10px 14px;height:auto;min-height:0}.chnav.next{text-align:right;align-items:flex-end}.chnav small{font-size:.78em;opacity:.75}.chnav span{font-weight:600;white-space:normal;overflow-wrap:anywhere}
 </style></head><body>
 
 <header><div class="wrap">
@@ -242,7 +243,12 @@ function vLernen(){
   const d=cur();const ch=COURSES[0].chapters.find(x=>x.n===S.chap);
   $('#view').innerHTML=`<div class="card"><h2>Kapitel ${S.chap}: ${ch.name}</h2><p class="muted">Der Stoff aus dem Unterrichtsskript in kompakter Form. Klappen Sie die Abschnitte auf. Danach geht es mit Quiz und Karteikarten weiter.</p></div>`+
    d.lernen.map((s,i)=>`<details class="sec" ${i===0?'open':''}><summary>${s.t}</summary><div class="in">${s.b.map(blk).join('')}</div></details>`).join('')+
-   lawLinks()+`<div class="row" style="margin-top:14px"><button class="btn" data-t="quiz">Quiz starten</button><button class="btn ghost" data-t="karten">Karteikarten</button></div>`;
+   lawLinks()+`<div class="row" style="margin-top:14px"><button class="btn" data-t="quiz">Quiz starten</button><button class="btn ghost" data-t="karten">Karteikarten</button></div>`+chNav();
+}
+function chNav(){
+  const co=COURSES.find(c=>c.id===S.course),L=co.chapters.filter(h=>h.ready),i=L.findIndex(h=>h.n===S.chap);
+  const b=(h,lbl,cls)=>`<button class="btn ghost chnav ${cls}" data-n="${h.n}"><small>${lbl}</small><span>Kap. ${h.n}: ${h.name}</span></button>`;
+  return `<div class="chnavbar">${i>0?b(L[i-1],'← Vorheriges Kapitel','prev'):'<span></span>'}${i>=0&&i<L.length-1?b(L[i+1],'Nächstes Kapitel →','next'):'<span></span>'}</div>`;
 }
 
 function ctlBar(kind){return `<div class="row ctlbar" style="margin:0 0 12px;justify-content:space-between"><button class="btn ghost" id="x-back" style="padding:8px 14px;min-height:0">← Zurück</button><button class="btn ghost" id="x-restart" style="padding:8px 14px;min-height:0">↻ Neu starten</button></div>`}
