@@ -216,7 +216,7 @@ function vImpressum(){
 function renderHead(){
   const co=COURSES.find(c=>c.id===S.course);
   $('#chapters').innerHTML=co.chapters.map(h=>`<button class="chap" aria-pressed="${h.n===S.chap}" ${h.ready?'':'disabled'} data-n="${h.n}"><b>Kap. ${h.n}${h.ready?'':' · folgt'}</b>${h.name}</button>`).join('');
-  const tabs=[['vorwort','Vorwort'],['lernen','Lernen'],['gesetze','Gesetze'],['quiz','Quiz'],['abschluss','Abschlussfragen'],['karten','Karteikarten'],['pruefung','Prüfung'],['fortschritt','Fortschritt'],['impressum','Impressum']];
+  const tabs=[['vorwort','Vorwort'],['lernen','Lernen'],['gesetze','Gesetze'],['quiz','Quiz'],['karten','Karteikarten'],['abschluss','Abschlussfragen'],['fortschritt','Fortschritt'],['impressum','Impressum']];
   $('#tabs').innerHTML=tabs.map(([id,l])=>`<button class="tab" role="tab" aria-selected="${S.tab===id}" data-t="${id}">${l}</button>`).join('');
 }
 document.addEventListener('click',e=>{
